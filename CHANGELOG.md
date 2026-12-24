@@ -4,6 +4,51 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f9cec32] - 2026-12-24 14:21:13 IST
+
+- **Progression**: `0bc95d4` --> `f9cec32`
+- **Old Commit Hash**: `0bc95d4`
+- **New Commit Hash**: `f9cec32`
+- **Timestamp (IST)**: `2026-12-24 14:21:13 IST`
+- **Commit Message**: `docs(plan): define Firebase Spark cloud architecture for SiteSupervisor`
+
+### Progression Summary
+Replaced IMPLEMENTATION_PLAN.md with the Phase 02 SiteSupervisor plan targeting Firebase Spark (free) only: Authentication, Cloud Firestore, Firebase Storage, and FCM.
+Documented verified Spark quotas and limitations (no Cloud Functions, external free-tier relay needed for targeted push, Storage compression/bucket region, quota controls), offline-first SQLite cache + outbox sync, full Firestore/Storage security rules, roles and permission matrix, 25-phase roadmap, and testing strategy.
+Preserved all existing Common-Template requirements and 79 Dart files of local-first source code; no application features were implemented in this phase and no screenshot was captured (planning only).
+
+### Keylogger Report
+No keylogger log exists for this session: setup\keylogger\Windows\check.ps1 reported BUILT no, RUNNING no, LOGGING no (klog.exe is missing).
+No keylogger content is claimed or fabricated for this commit; setup/keylogger/Windows/logs/ contains only .gitkeep.
+
+---
+
+## [Unreleased] - 2026-12-24 (working tree; not committed)
+
+- **Progression**: 0bc95d4 --> working tree (uncommitted)
+- **Old Commit Hash**: 0bc95d4
+- **New Commit Hash**: N/A (no commit created; commit approval not requested/granted)
+- **Timestamp (IST)**: N/A (working tree; not committed)
+- **Commit Message (proposed, not committed)**: feat(sitesupervisor): repair local-first Flutter app and verify static analysis
+
+### Progression Summary
+Implemented SiteSupervisor source in the existing Common-Template (Source-Code/lib) as a local-first Flutter/Material 3 codebase: app shell/navigation, dashboard, projects CRUD/detail, daily activities + progress history, workforce registry + attendance, materials inventory + consumption, site photos/observations, daily progress report compilation/preview/PDF service/history, global search/filter, in-app notification/reminder center, and settings (theme/date/preferences/backup-restore UI/service).
+Added backup/export/restore service with JSON validation and pre-restore/pre-clear safety backup creation; added settings persistence and theme/date preference wiring.
+Repaired compilation errors reported by Flutter 3.50.4 / Dart 3.14.4 analysis: re-encoded 5 Windows-1252 Dart files as UTF-8; implemented missing v7-v11 schema/migration helpers in app_database.dart; added missing model imports in app_store.dart; replaced nonexistent Project.supervisorName with Project.siteSupervisor; replaced undefined AppPrimaryButton, StatusChip and AppSpacing.pagePadding(context) with existing design-system components (AppButton, AppStatusBadge.colored, ResponsiveLayout.pagePadding); fixed syntax, duplicate and undefined-member errors in dashboard_screen.dart, project_detail_screen.dart and settings_screen.dart.
+Preserved all features, UI, business logic and database structure (v12); no dependencies upgraded, no features removed, no platform scaffold created.
+
+### Actual Test Results (not fabricated)
+- flutter --version (Source-Code): Flutter 3.50.4 / Dart 3.14.4, Android SDK 36.0.0 available via C:\src\flutter\flutter\bin\flutter.bat.
+- flutter pub get (initial): SUCCEEDED.
+- flutter analyze (Source-Code): 89 issues found - 0 errors, 0 warnings, 89 infos (all deprecated_member_use: 41 package:flutter/material.dart import infos left untouched per no-blanket-migration constraint; 48 deprecated API uses: 10 withOpacity, 32 TextFormField.value, 3 Radio.groupValue, 3 Radio.onChanged).
+- flutter test (Source-Code): NOT RUN - no test/ directory exists in the project.
+- flutter build apk --release (Source-Code): NOT RUN - no Android platform scaffold in Source-Code (pending approval).
+- flutter build appbundle --release (Source-Code): NOT RUN - no Android platform scaffold in Source-Code (pending approval).
+- Android compatibility: NOT RUNTIME-VERIFIED (no Android scaffold, no build).
+- Web compatibility: NOT RUNTIME-VERIFIED (no web scaffold, no build). Source inspection note: app uses sqflite/path_provider/dart:io in local storage/backup paths and has no web-specific DB/storage adapter.
+
+### Release Artifacts
+- Common-Template/apk/: no APK/AAB generated (only existing README.md present). No artifact sizes available.
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`

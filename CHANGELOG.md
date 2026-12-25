@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [bcea2dd] - 2026-12-25 16:45:36 IST
+
+- **Progression**: `f9cec32` --> `573fb26` --> `bcea2dd`
+- **Old Commit Hash**: `f9cec32`
+- **New Commit Hash**: `bcea2dd`
+- **Timestamp (IST)**: `2026-12-25 16:45:36 IST`
+- **Commit Message**: `feat(android): add Android platform scaffolding for SiteSupervisor`
+
+### Progression Summary
+Resolved the active `README.md` merge conflict with `origin/main` as `# rithish` and committed the SiteSupervisor Flutter source (`Source-Code/lib/`, `pubspec.yaml`, `pubspec.lock`), totaling 113 tracked files (excluding `.apk` binaries, `local.properties`, and `*.iml`).
+Added the `Source-Code/web/` and `Source-Code/android/` platform folders (with `android:label="SiteSupervisor"` in `AndroidManifest.xml`), plus conditional `dart.library.io` exports so web builds compile cleanly without changing Android behavior.
+Verified `flutter build web --no-tree-shake-icons` succeeded and served locally at `http://localhost:8080` (HTTP 200); `flutter build apk --debug --no-tree-shake-icons` built `apk/sitesupervisor-1.0.0-debug.apk` (152.51 MB, kept untracked), while `--release` was blocked by Windows Application Control on `gen_snapshot.EXE` and `font-subset.exe`.
+Screenshot not captured for this checkpoint (no milestone screenshot saved to `assets/screenshots/`).
+
+### Keylogger Report
+No keylogger log exists for this session: `setup/keylogger/Windows/logs/` contains only `.gitkeep`.
+Because no `.log` session file was recorded on this machine, no keystroke activity is compared or fabricated for commit `bcea2dd`.
+The Windows keylogger (`klog_main.cpp`) requires the Visual Studio "Desktop development with C++" workload to build.
+
+---
+
 ## [f9cec32] - 2026-12-24 14:21:13 IST
 
 - **Progression**: `0bc95d4` --> `f9cec32`
